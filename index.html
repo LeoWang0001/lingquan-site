@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>蓝调领券中心 - 外卖红包 · 打车券 · 酒店优惠</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta name="description" content="每天领外卖红包、打车券、酒店优惠券，先领券再下单，省钱又划算">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f5f6fa; color:#222; padding-bottom:70px; }
+  .banner { background:linear-gradient(135deg,#e02020,#ff6b35); padding:24px 16px 30px; text-align:center; color:#fff; border-radius:0 0 24px 24px; }
+  .banner h1 { font-size:24px; letter-spacing:1px; margin-bottom:6px; }
+  .banner p { font-size:13px; opacity:.92; }
+  .code-box { margin:16px auto 0; background:rgba(255,255,255,.16); border:1px dashed rgba(255,255,255,.7); border-radius:12px; padding:10px 14px; display:inline-block; font-size:14px; }
+  .code-box b { font-size:20px; letter-spacing:2px; }
+  .dl-btn { display:block; width:82%; margin:18px auto 0; background:#fff; color:#e02020; font-size:17px; font-weight:bold; text-align:center; padding:13px 0; border-radius:24px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.15); }
+  .section-title { font-size:16px; font-weight:bold; margin:22px 16px 10px; display:flex; align-items:center; gap:6px; }
+  .section-title::before { content:""; width:4px; height:16px; background:#e02020; border-radius:2px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:0 14px; }
+  .card { background:#fff; border-radius:14px; padding:14px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 1px 4px rgba(0,0,0,.05); text-decoration:none; color:#222; }
+  .ico { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .card .info h3 { font-size:15px; }
+  .card .info p { font-size:11.5px; color:#999; margin-top:2px; }
+  .steps { background:#fff; margin:20px 14px 0; border-radius:14px; padding:16px; }
+  .steps li { list-style:none; display:flex; gap:10px; margin-bottom:12px; font-size:14px; line-height:1.5; }
+  .steps li:last-child { margin-bottom:0; }
+  .num { width:22px; height:22px; background:#e02020; color:#fff; border-radius:50%; text-align:center; line-height:22px; font-size:13px; flex-shrink:0; }
+  .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:rgba(0,0,0,.8); color:#fff; padding:10px 20px; border-radius:20px; font-size:14px; display:none; z-index:99; }
+  .fixed-cta { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:10px 16px; box-shadow:0 -2px 10px rgba(0,0,0,.08); display:flex; gap:10px; z-index:98; }
+  .fixed-cta a { flex:1; text-align:center; padding:12px 0; border-radius:22px; font-size:15px; font-weight:bold; text-decoration:none; }
+  .btn-red { background:#e02020; color:#fff; }
+  .btn-copy { background:#fff2ee; color:#e02020; border:1px solid #e02020; }
+  .foot { text-align:center; font-size:11px; color:#bbb; margin-top:24px; padding:0 20px; line-height:1.7; }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <h1>蓝调领券中心</h1>
+  <p>外卖 · 打车 · 酒店 · 电商 —— 先领券，再下单</p>
+  <div class="code-box">注册口令：<b>849965</b></div>
+  <a class="dl-btn" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="copyCode()">下载 APP 领券 →</a>
+</div>
+
+<div class="section-title">领券入口</div>
+<div class="grid" id="grid"></div>
+
+<div class="section-title">三步开始省钱</div>
+<ul class="steps">
+  <li><span class="num">1</span>点上方按钮下载「淘金探」APP（安卓直接装）</li>
+  <li><span class="num">2</span>注册时填写口令 <b style="color:#e02020">849965</b>（点任意入口会自动复制）</li>
+  <li><span class="num">3</span>点对应入口领券 → 跳去下单 → 红包/佣金自动到账</li>
+</ul>
+
+<p class="foot">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>邀请口令 849965 · 注册即享新人红包</p>
+
+<div class="fixed-cta">
+  <a class="btn-copy" href="javascript:void(0)" onclick="copyCode()">复制口令 849965</a>
+  <a class="btn-red" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="copyCode()">下载领券</a>
+</div>
+
+<div class="toast" id="toast">口令 849965 已复制 ✓</div>
+
+<script>
+  var DL = "https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965";
+  var items = [
+    {n:"美团外卖", d:"天天领红包", ico:"🍔", bg:"#ffe8cc"},
+    {n:"饿了么",   d:"外卖券包",    ico:"🍜", bg:"#e0f2ff"},
+    {n:"京东外卖", d:"咖啡奶茶券",  ico:"🧋", bg:"#ffe0e0"},
+    {n:"美团团购", d:"餐饮立减",    ico:"🔥", bg:"#fff0d6"},
+    {n:"酒店民宿", d:"折上再减",    ico:"🏨", bg:"#e8e4ff"},
+    {n:"优惠出行", d:"打车券包",    ico:"🚗", bg:"#dcf5e8"},
+    {n:"电影票",   d:"特惠购票",    ico:"🎬", bg:"#ffe4ec"},
+    {n:"淘宝天猫", d:"隐藏优惠券",  ico:"🛍️", bg:"#ffdccl"},
+    {n:"京东购物", d:"京豆补贴",    ico:"📦", bg:"#e0ecff"},
+    {n:"拼多多",   d:"百亿补贴",    ico:"💰", bg:"#ffe9d6"}
+  ];
+  var grid = document.getElementById("grid");
+  items.forEach(function(it){
+    var a = document.createElement("a");
+    a.className = "card"; a.href = DL;
+    a.onclick = function(){ copyCode(); };
+    a.innerHTML = '<div class="ico" style="background:'+ (it.bg==="#ffdccl"?"#ffdcd2":it.bg) +'">'+it.ico+'</div>'
+                + '<div class="info"><h3>'+it.n+'</h3><p>'+it.d+'</p></div>';
+    grid.appendChild(a);
+  });
+  function copyCode(){
+    var done = function(){ var t=document.getElementById("toast"); t.style.display="block"; setTimeout(function(){t.style.display="none";},1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("849965").then(done).catch(function(){ fb(); });
+    } else { fb(); }
+    function fb(){
+      var i=document.createElement("input"); i.value="849965";
+      document.body.appendChild(i); i.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(i);
+    }
+  }
+</script>
+</body>
+</html>
