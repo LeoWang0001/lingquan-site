@@ -39,6 +39,12 @@
   .foot .beian { color:#aaa; text-decoration:none; border-bottom:1px solid #ddd; }
   .foot .beian:hover { color:#888; }
   .toast { position:fixed; left:50%; bottom:86px; transform:translateX(-50%); background:rgba(0,0,0,.82); color:#fff; padding:9px 18px; border-radius:20px; font-size:13.5px; display:none; z-index:99; }
+  .code-box { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.94); width:78%; max-width:320px; background:#fff; border-radius:16px; padding:22px 20px 18px; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,.2); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; z-index:100; }
+  .code-box.show { opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1); }
+  .code-tip { margin:0 0 8px; font-size:13px; color:#888; }
+  .code-num { margin:0 0 6px; font-size:30px; font-weight:bold; letter-spacing:2px; color:#e02020; }
+  .code-desc { margin:0 0 14px; font-size:12px; color:#999; line-height:1.6; }
+  .code-btn { display:block; width:100%; background:#e02020; color:#fff; border:0; border-radius:22px; padding:11px 0; font-size:14.5px; font-weight:bold; cursor:pointer; }
   .fixed-cta { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:9px 14px; box-shadow:0 -2px 10px rgba(0,0,0,.08); display:flex; gap:9px; z-index:98; }
   .fixed-cta a { flex:1; text-align:center; padding:11px 0; border-radius:22px; font-size:14.5px; font-weight:bold; text-decoration:none; }
   .btn-red { background:#e02020; color:#fff; }
@@ -59,9 +65,9 @@
 <div class="sec">大牌 5 折点餐<span class="sub">选品牌 → 选门店 → 自助下单</span></div>
 <div class="grid grid3" id="grid2"></div>
 
-<a class="wx-cta" id="wxbtn" href="javascript:void(0)">📢 关注公众号 · 每天推送最新优惠券<small>加粉留存 · 有新券第一时间通知你</small></a>
+<a class="wx-cta" id="wxbtn" href="javascript:void(0)">📢 关注公众号 · 每天推送最新优惠券<small>有新券第一时间通知你 · 建议收藏</small></a>
 
-<a class="big-cta" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="copyCode()">🧧 淘宝 / 京东 / 拼多多券 → 下载领取（口令 849965）</a>
+<a class="big-cta" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="showCode();return false;">🧧 淘宝 / 京东 / 拼多多券 → 点此获取</a>
 
 <div class="sec">三步开始省钱</div>
 <ul class="steps">
@@ -76,10 +82,17 @@
 
 <div class="fixed-cta">
   <a class="btn-wx" id="wxbtn2" href="javascript:void(0)">关注公众号领券</a>
-  <a class="btn-red" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="copyCode()">下载 APP 领更多券</a>
+  <a class="btn-red" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="showCode();return false;">获取更多券</a>
 </div>
 
-<div class="toast" id="toast">口令 849965 已复制 ✓</div>
+<div class="code-box" id="codebox">
+  <p class="code-tip">淘金探 APP 邀请码</p>
+  <p class="code-num">849965</p>
+  <p class="code-desc">复制后在微信或淘宝中搜索，即可绑定你的邀请关系</p>
+  <button class="code-btn" id="copybtn">复制邀请码</button>
+</div>
+
+<div class="toast" id="toast">邀请码 849965 已复制 ✓</div>
 
 <script>
   // ===== 可配置区：链接表（后台取链后替换 url 即可）=====
@@ -87,8 +100,8 @@
   var DPQ = "?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965";
 
   var items = [
-    {n:"美团美食红包", d:"外卖堂食通用 · 套餐折上折", ico:"🍔", bg:"#ffe8cc", url:"https://dpurl.cn/TQJJ9G7z", tag:"热领"},
-    {n:"打车券包",     d:"花小猪/滴滴 最高领100元", ico:"🚗", bg:"#dcf5e8", url:"https://vv.didi.cn/Yp8QEMe?source_id=InHt7yYOUi&ref_from=dunion", tag:"必领"},
+    {n:"美团美食红包", d:"外卖堂食通用 · 套餐折上折", ico:"🍔", bg:"#ffe8cc", url:"https://dpurl.cn/TQJJ9G7z", tag:"可领"},
+    {n:"打车券包",     d:"花小猪/滴滴 最高领100元", ico:"🚗", bg:"#dcf5e8", url:"https://vv.didi.cn/Yp8QEMe?source_id=InHt7yYOUi&ref_from=dunion", tag:"可领"},
     {n:"酒店民宿",     d:"全国爆款3折起 · 日领650元券", ico:"🏨", bg:"#e8e4ff", url:"https://dpurl.cn/5HFkwoVz", tag:"3折起"},
     {n:"美团买药",     d:"领20-5券 · 30分钟送上门", ico:"💊", bg:"#ffe0e0", url:"https://d.my22.art/GdcuZda", tag:"新客0.01元"}
   ];
@@ -136,10 +149,12 @@
   document.getElementById("wxbtn").addEventListener("click", wxClick);
   document.getElementById("wxbtn2").addEventListener("click", wxClick);
 
-  // ===== 口令复制 =====
+  // ===== 邀请码：用户主动点击后才展示，不做点击即自动复制 =====
+  function showCode(){
+    document.getElementById("codebox").classList.add("show");
+  }
   function copyCode(){
     var toastEl = document.getElementById("toast");
-    toastEl.textContent = "口令 849965 已复制 ✓";
     var done = function(){ toastEl.style.display="block"; setTimeout(function(){toastEl.style.display="none";},1800); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText("849965").then(done).catch(function(){ fb(); });
@@ -151,6 +166,10 @@
       document.body.removeChild(i);
     }
   }
+  document.getElementById("copybtn").addEventListener("click", copyCode);
+  document.getElementById("codebox").addEventListener("click", function(e){
+    if (e.target.id !== "copybtn") { this.classList.remove("show"); }
+  });
 </script>
 </body>
 </html>
