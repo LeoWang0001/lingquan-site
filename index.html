@@ -3,173 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>蓝调领券中心 - 外卖红包 · 打车券 · 酒店 · 大牌5折点餐</title>
-<meta name="description" content="每天领外卖红包、打车券、酒店优惠券、大牌5折点餐券，先领券再下单，付款自动抵扣。收藏本站天天来领。">
+<title>蓝调领券中心 - 酒店 · 打车 · 机票 · 火车票 · 外卖 · 大牌5折点餐</title>
+<meta name="description" content="每天可领，长期可用。酒店民宿、打车、机票火车票、外卖、电影票、大牌点餐优惠券统一点击领取。">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f5f6fa; color:#222; padding-bottom:72px; }
-  .banner { background:linear-gradient(135deg,#e02020,#ff6b35); padding:22px 16px 24px; text-align:center; color:#fff; border-radius:0 0 22px 22px; }
-  .banner h1 { font-size:23px; letter-spacing:1px; margin-bottom:6px; }
-  .banner p { font-size:13px; opacity:.92; }
-  .hero-tips { margin:13px auto 0; background:rgba(255,255,255,.16); border:1px dashed rgba(255,255,255,.7); border-radius:12px; padding:7px 13px; display:inline-block; font-size:12.5px; }
-  .sec { font-size:15.5px; font-weight:bold; margin:20px 16px 10px; display:flex; align-items:center; gap:6px; }
-  .sec::before { content:""; width:4px; height:15px; background:#e02020; border-radius:2px; }
-  .sec .sub { font-size:11px; font-weight:normal; color:#999; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; padding:0 12px; }
-  .card { background:#fff; border-radius:13px; padding:12px 9px; display:flex; align-items:center; gap:9px; box-shadow:0 1px 4px rgba(0,0,0,.05); text-decoration:none; color:#222; position:relative; }
-  .grid3 .card { flex-direction:column; align-items:flex-start; gap:5px; padding:11px 9px; }
-  .grid3 .card .ico { width:36px; height:36px; border-radius:10px; font-size:19px; }
-  .grid3 .card .ico.letter { color:#fff; font-weight:bold; font-size:18px; font-family:Georgia,"Times New Roman",serif; }
-  .grid3 .card .info h3 { font-size:13.5px; }
-  .grid3 .card .info p { font-size:10.5px; }
-  .card:active { transform:scale(.97); }
-  .ico { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:21px; flex-shrink:0; }
-  .card .info h3 { font-size:14.5px; }
-  .card .info p { font-size:11.5px; color:#999; margin-top:2px; }
-  .card .tag { position:absolute; top:-5px; right:7px; background:#ff8a00; color:#fff; font-size:10px; padding:2px 6px; border-radius:8px; }
-  .grid3 .card .tag { top:7px; right:5px; font-size:9px; padding:1px 5px; }
-  .big-cta { display:block; margin:16px 12px 0; background:linear-gradient(135deg,#ff5000,#ff8a00); color:#fff; font-size:16.5px; font-weight:bold; text-align:center; padding:13px 0; border-radius:26px; text-decoration:none; box-shadow:0 4px 14px rgba(255,80,0,.35); }
-  .wx-cta { display:block; margin:10px 12px 0; background:linear-gradient(135deg,#07c160,#0aa35a); color:#fff; font-size:16px; font-weight:bold; text-align:center; padding:13px 0; border-radius:26px; text-decoration:none; box-shadow:0 4px 14px rgba(7,193,96,.32); }
-  .wx-cta small { display:block; font-size:11px; font-weight:normal; opacity:.92; margin-top:3px; }
-  .steps { background:#fff; margin:18px 12px 0; border-radius:13px; padding:15px; }
-  .steps li { list-style:none; display:flex; gap:10px; margin-bottom:11px; font-size:13.5px; line-height:1.55; }
-  .steps li:last-child { margin-bottom:0; }
-  .num { width:21px; height:21px; background:#e02020; color:#fff; border-radius:50%; text-align:center; line-height:21px; font-size:12.5px; flex-shrink:0; }
-  .foot { text-align:center; font-size:11px; color:#aaa; margin-top:22px; padding:0 20px; line-height:1.75; }
-  .foot .beian { color:#aaa; text-decoration:none; border-bottom:1px solid #ddd; }
-  .foot .beian:hover { color:#888; }
-  .toast { position:fixed; left:50%; bottom:86px; transform:translateX(-50%); background:rgba(0,0,0,.82); color:#fff; padding:9px 18px; border-radius:20px; font-size:13.5px; display:none; z-index:99; }
-  .code-box { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.94); width:78%; max-width:320px; background:#fff; border-radius:16px; padding:22px 20px 18px; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,.2); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; z-index:100; }
-  .code-box.show { opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1); }
-  .code-tip { margin:0 0 8px; font-size:13px; color:#888; }
-  .code-num { margin:0 0 6px; font-size:30px; font-weight:bold; letter-spacing:2px; color:#e02020; }
-  .code-desc { margin:0 0 14px; font-size:12px; color:#999; line-height:1.6; }
-  .code-btn { display:block; width:100%; background:#e02020; color:#fff; border:0; border-radius:22px; padding:11px 0; font-size:14.5px; font-weight:bold; cursor:pointer; }
-  .fixed-cta { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:9px 14px; box-shadow:0 -2px 10px rgba(0,0,0,.08); display:flex; gap:9px; z-index:98; }
-  .fixed-cta a { flex:1; text-align:center; padding:11px 0; border-radius:22px; font-size:14.5px; font-weight:bold; text-decoration:none; }
-  .btn-red { background:#e02020; color:#fff; }
-  .btn-wx { background:#07c160; color:#fff; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#eef7f4; padding-bottom:76px; }
+
+  .top { background:#eef7f4; padding:14px 12px 4px; }
+  .tip { display:block; margin:0 auto; max-width:300px; text-align:center; border:1.5px solid #ff6b6b; color:#ff6b6b; border-radius:999px; padding:11px 20px; font-size:15px; font-weight:bold; letter-spacing:.5px; }
+
+  .wrap { max-width:520px; margin:0 auto; padding:14px 12px 0; background:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 10px; }
+
+  .cell { border:2px solid #ff5252; border-radius:4px; overflow:hidden; background:#fff; display:flex; flex-direction:column; text-decoration:none; color:#111; }
+  .cell:active { transform:scale(.97); }
+  .cell .pic { width:100%; aspect-ratio:133/74; background-color:#eaf6ff; background-position:center; background-repeat:no-repeat; background-size:contain; display:block; }
+  .cell .body { padding:8px 6px 9px; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .cell h3 { font-size:15px; font-weight:bold; line-height:1.25; color:#111; }
+  .cell h3.long { font-size:12.5px; line-height:1.3; }
+  .cell .sub { font-size:11px; color:#ff5252; line-height:1.35; margin-top:3px; }
+  .cell .sub b { font-weight:bold; }
+  .cell .go { display:inline-block; margin:7px auto 0; background:#ff5252; color:#fff; font-size:12px; font-weight:bold; border-radius:999px; padding:3px 12px; }
+  .cell .go.alt { background:#ffd100; color:#333; }
+
+  .dining h3 { color:#e02020; }
+  .dining .go { background:#ffd100; color:#333; }
+  .pic-text { display:flex; align-items:center; justify-content:center; padding:6px 4px; background:#fff; }
+  .brandlist { font-size:15px; font-weight:bold; line-height:1.55; color:#e02020; }
+  .brandlist span { color:#1a5fd0; }
+  .dining-body { padding-top:2px; padding-bottom:6px; }
+
+  .vip .pic { background:#fffbe6 center/cover no-repeat; }
+  .vip h3 { font-size:16px; }
+
+  .bottom-tip { text-align:center; margin:20px 0 0; color:#ff6b6b; border:1.5px solid #ff6b6b; border-radius:999px; padding:11px 20px; display:inline-block; font-size:15px; font-weight:bold; }
+  .bottom-wrap { max-width:520px; margin:0 auto; padding:0 12px; text-align:center; }
+
+  .foot { max-width:520px; margin:0 auto; padding:26px 16px 20px; text-align:center; }
+  .foot .acts { display:flex; justify-content:center; gap:36px; color:#888; font-size:13px; margin-bottom:16px; }
+  .foot .acts a { color:#888; text-decoration:none; }
+  .foot .line { font-size:11px; color:#bbb; line-height:1.8; }
+  .foot a.beian { color:#bbb; text-decoration:none; }
+
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
+  .modal.show { display:flex; }
+  .mcard { background:#fff; border-radius:16px; padding:22px 20px 18px; text-align:center; width:100%; max-width:320px; }
+  .mcard .mt { font-size:14px; color:#888; margin-bottom:8px; }
+  .mcard .mn { font-size:30px; font-weight:bold; letter-spacing:2px; color:#e02020; margin-bottom:6px; }
+  .mcard .md { font-size:12px; color:#999; line-height:1.6; margin-bottom:14px; }
+  .mcard button { display:block; width:100%; background:#e02020; color:#fff; border:0; border-radius:22px; padding:12px 0; font-size:15px; font-weight:bold; cursor:pointer; }
+  .mcard .close { margin-top:10px; font-size:12.5px; color:#999; background:none; border:0; width:100%; padding:8px 0; }
 </style>
 </head>
 <body>
 
-<div class="banner">
-  <h1>蓝调领券中心</h1>
-  <p>外卖 · 打车 · 酒店 · 大牌5折点餐 —— 先领券，再下单，直接省</p>
-  <div class="hero-tips">✅ 每天可领 · 点开即领 · 付款自动抵扣 · 长期可用</div>
+<div class="top">
+  <span class="tip">↓↓每天可领，都可以用↓↓</span>
 </div>
 
-<div class="sec">今日领券入口<span class="sub">点开就能领，不用下载</span></div>
-<div class="grid" id="grid"></div>
-
-<div class="sec">大牌 5 折点餐<span class="sub">选品牌 → 选门店 → 自助下单</span></div>
-<div class="grid grid3" id="grid2"></div>
-
-<a class="wx-cta" id="wxbtn" href="javascript:void(0)">📢 关注公众号 · 每天推送最新优惠券<small>有新券第一时间通知你 · 建议收藏</small></a>
-
-<a class="big-cta" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="showCode();return false;">🧧 淘宝 / 京东 / 拼多多券 → 点此获取</a>
-
-<div class="sec">三步开始省钱</div>
-<ul class="steps">
-  <li><span class="num">1</span>点上面的入口 → 直接跳到领券页（不用下载任何 APP）</li>
-  <li><span class="num">2</span>领券后去下单，付款时红包自动抵扣</li>
-  <li><span class="num">3</span>大牌点餐：选品牌 → 选门店 → 自助下单，到店出示取餐码</li>
-  <li><span class="num">4</span>关注公众号 → 以后每天推送新券，不用记网址</li>
-</ul>
-
-<p class="foot">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>大牌点餐为第三方代点餐服务 · 下单后到店自取 · 建议收藏本站天天来领<br>
-<a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">蜀ICP备12028237号</a></p>
-
-<div class="fixed-cta">
-  <a class="btn-wx" id="wxbtn2" href="javascript:void(0)">关注公众号领券</a>
-  <a class="btn-red" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="showCode();return false;">获取更多券</a>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
 </div>
 
-<div class="code-box" id="codebox">
-  <p class="code-tip">淘金探 APP 邀请码</p>
-  <p class="code-num">849965</p>
-  <p class="code-desc">复制后在微信或淘宝中搜索，即可绑定你的邀请关系</p>
-  <button class="code-btn" id="copybtn">复制邀请码</button>
+<div class="bottom-wrap">
+  <span class="bottom-tip">每天可领，长期可用，建议收藏</span>
 </div>
 
-<div class="toast" id="toast">邀请码 849965 已复制 ✓</div>
+<div class="foot">
+  <div class="acts">
+    <a href="javascript:void(0)" id="act-share">⤴ 分享</a>
+    <a href="javascript:void(0)" id="act-more">☰ 更多</a>
+  </div>
+  <p class="line">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>大牌点餐为第三方代点餐服务 · 下单后到店自取<br>
+  <a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">蜀ICP备12028237号</a></p>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mcard">
+    <p class="mt">淘金探 APP 邀请码</p>
+    <p class="mn">849965</p>
+    <p class="md">复制后在微信或淘宝中搜索，即可绑定你的邀请关系</p>
+    <button id="copybtn">复制邀请码</button>
+    <button class="close" id="closebtn">关闭</button>
+  </div>
+</div>
 
 <script>
-  // ===== 可配置区：链接表（后台取链后替换 url 即可）=====
-  var DP = "https://h5.sichuanyunzhan.com/dpdc/pages/homeIndex/";
-  var DPQ = "?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965";
+  // ===================== 可配置区（改这里就行）=====================
+  // 公众号归因配置
+  var WX_ID  = "";   // 公众号微信号，如 gh_xxxxxxxx
+  var WX_URL = "";   // 公众号主页/推文/二维码链接（推荐填这个，可带自己的推广位参数）
+  var WX_SRC = "";   // 附加在公众号链接上的推广位参数名，云瞻/淘客一般叫 pid / channel / src
+  var WX_VAL = "";   // 该参数的值（你自己的推广位编号）
 
-  var items = [
-    {n:"美团美食红包", d:"外卖堂食通用 · 套餐折上折", ico:"🍔", bg:"#ffe8cc", url:"https://dpurl.cn/TQJJ9G7z", tag:"可领"},
-    {n:"打车券包",     d:"花小猪/滴滴 最高领100元", ico:"🚗", bg:"#dcf5e8", url:"https://vv.didi.cn/Yp8QEMe?source_id=InHt7yYOUi&ref_from=dunion", tag:"可领"},
-    {n:"酒店民宿",     d:"全国爆款3折起 · 日领650元券", ico:"🏨", bg:"#e8e4ff", url:"https://dpurl.cn/5HFkwoVz", tag:"3折起"},
-    {n:"美团买药",     d:"领20-5券 · 30分钟送上门", ico:"💊", bg:"#ffe0e0", url:"https://d.my22.art/GdcuZda", tag:"新客0.01元"}
+  // 各板块在公众号内对应的路径 key —— 公众号侧按这个分发到对应锁佣链接
+  // 例：wx:"hotel" → 公众号回复里带 src=hotel 的链接 → 你在公众号后台配 hotel→酒店券链接
+  var cells = [
+    { n:"酒店&民宿券", pic:"assets/hotel.png",   wx:"hotel",  tag:"点击领取" },
+    { n:"打车/顺风车/代驾/租车", pic:"assets/taxi.png",   wx:"taxi",   tag:"点击领取", sub:"花小猪·滴滴·T3" },
+    { n:"外卖券",     pic:"assets/waimai.png",  wx:"waimai", tag:"点击领取", sub:"美团/淘宝闪购/京东" },
+
+    { n:"飞机票优惠券", pic:"assets/flight.png", wx:"flight", tag:"点击领取" },
+    { n:"火车动车高铁券", pic:"assets/train.png",  wx:"train",  tag:"点击领取" },
+    { n:"搬家&拉货券",  pic:"assets/moving.png", wx:"moving", tag:"点击领取" },
+
+    { n:"电影票&快递券", pic:"assets/movie.png", wx:"movie", tag:"点击领取" },
+    { n:"淘宝京东购物节", pic:"assets/shopping.png", wx:"shopping", tag:"点击领取", sub:"超级红包&国补券" },
+    { n:"美团全业务券",  pic:"assets/meituan.png", wx:"meituan", tag:"点击领取" },
+
+    { n:"dining", pic:"", wx:"dining", tag:"5折点餐" },
+    { n:"门票优惠券",   pic:"assets/ticket.png",  wx:"ticket",  tag:"点击领取" },
+    { n:"长期更新",     pic:"assets/vip.png",     wx:"vip",     tag:"谢谢使用", alt:true }
   ];
 
-  var brands = [
-    {n:"肯德基",   d:"5折起",      ico:"K", bg:"#e02020", p:"kfc/kfcOrder", tag:"5折"},
-    {n:"麦当劳",   d:"活动最低5折", ico:"M", bg:"#f0a020", p:"mcdonalds/mcdonaldsOrder", tag:"5折"},
-    {n:"星巴克",   d:"低至5折",    ico:"S", bg:"#0a7a4a", p:"starbucks/starbucksOrder", tag:"13%佣"},
-    {n:"瑞幸咖啡", d:"5.5折起",    ico:"L", bg:"#1a3c8f", p:"luckin/luckinOrder", tag:"8%佣"},
-    {n:"奈雪的茶", d:"8.8折起",    ico:"N", bg:"#7b4bb7", p:"naixue/naixueOrder", tag:"8%佣"},
-    {n:"喜茶",     d:"全场9折",    ico:"H", bg:"#b06a3c", p:"heytea/heyteaOrder", tag:"3%佣"}
-  ];
+  // 大牌5折点餐：品牌文字排版（红蓝双色）
+  var diningBrands = "肯德基 麦当劳<br>必胜客 星巴克<br>汉堡王 华莱士<br>奈雪的茶 瑞幸";
 
-  // ===== 公众号配置（把微信号填这里即可）=====
-  var WX_ID = "";        // 例：gh_xxxxxxxx
-  var WX_QR = "";       // 公众号二维码图片URL（可选，有图更好）
-
-  function renderGrid(elId, list, isBrand){
-    var box = document.getElementById(elId);
-    list.forEach(function(it){
+  function render(){
+    var g = document.getElementById("grid");
+    cells.forEach(function(c){
       var a = document.createElement("a");
-      a.className = "card";
-      a.href = isBrand ? (DP + it.p + DPQ) : it.url;
-      a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<div class="ico' + (isBrand ? " letter" : "") + '" style="background:'+it.bg+'">'+it.ico+'</div>'
-                  + '<div class="info"><h3>'+it.n+'</h3><p>'+it.d+'</p></div>'
-                  + (it.tag ? '<span class="tag">'+it.tag+'</span>' : '');
-      box.appendChild(a);
+      a.className = "cell" + (c.n === "dining" ? " dining" : "") + (c.alt ? " vip" : "");
+      a.href = "javascript:void(0)";
+      a.setAttribute("data-kind", c.kind);
+
+      var pic = document.createElement("div");
+      pic.className = "pic";
+      if (c.pic) { pic.style.backgroundImage = "url(" + c.pic + ")"; }
+      else { pic.classList.add("pic-text"); pic.innerHTML = '<div class="brandlist">' + diningBrands + '</div>'; pic.style.aspectRatio = "auto"; pic.style.height = "96px"; }
+
+      var body = document.createElement("div");
+      body.className = "body";
+      if (c.n === "dining") {
+        body.classList.add("dining-body");
+      } else {
+        body.innerHTML = '<h3 class="' + (c.n.length > 8 ? "long" : "") + '">' + c.n + '</h3>' + (c.sub ? '<div class="sub">' + c.sub + '</div>' : '');
+      }
+      var go = document.createElement("span");
+      go.className = "go" + (c.alt || c.n === "dining" ? " alt" : "");
+      go.textContent = c.tag;
+      body.appendChild(go);
+
+      a.appendChild(pic);
+      a.appendChild(body);
+      a.addEventListener("click", function(){ goWx(c.wx); });
+      g.appendChild(a);
     });
   }
-  renderGrid("grid", items, false);
-  renderGrid("grid2", brands, true);
 
-  // ===== 公众号按钮 =====
-  function wxClick(){
-    if (WX_ID) {
-      window.open("https://weixin.qq.com/r/" + WX_ID, "_blank");
+  // ===== 点击行为：12 个板块全部先引向公众号 =====
+  // 归因参数：
+  //   src   = 板块来源标记（hotel/taxi/waimai/...），用于公众号内分流 + 统计各板块点击
+  //   WX_SRC/WX_VAL = 你自己的推广位编号，用于 CPS 归因结算
+  function goWx(src){
+    var q = [];
+    if (src) q.push("src=" + encodeURIComponent(src));
+    if (WX_SRC && WX_VAL) q.push(WX_SRC + "=" + encodeURIComponent(WX_VAL));
+    var qs = q.length ? ("?" + q.join("&")) : "";
+
+    if (WX_URL) {
+      // 公众号链接后面已有参数时用 & 拼接
+      var sep = WX_URL.indexOf("?") >= 0 ? "&" : "?";
+      window.open(WX_URL + (qs ? sep + qs.slice(1) : ""), "_blank");
       return;
     }
-    var t = document.getElementById("toast");
-    t.textContent = "公众号二维码即将上线";
-    t.style.display = "block";
-    setTimeout(function(){ t.style.display = "none"; }, 1800);
+    if (WX_ID) { window.open("https://weixin.qq.com/r/" + WX_ID + qs, "_blank"); return; }
+    openModal();
   }
-  document.getElementById("wxbtn").addEventListener("click", wxClick);
-  document.getElementById("wxbtn2").addEventListener("click", wxClick);
 
-  // ===== 邀请码：用户主动点击后才展示，不做点击即自动复制 =====
-  function showCode(){
-    document.getElementById("codebox").classList.add("show");
-  }
-  function copyCode(){
-    var toastEl = document.getElementById("toast");
-    var done = function(){ toastEl.style.display="block"; setTimeout(function(){toastEl.style.display="none";},1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText("849965").then(done).catch(function(){ fb(); });
-    } else { fb(); }
-    function fb(){
-      var i=document.createElement("input"); i.value="849965";
-      document.body.appendChild(i); i.select();
-      try{ document.execCommand("copy"); done(); }catch(e){}
-      document.body.removeChild(i);
-    }
-  }
-  document.getElementById("copybtn").addEventListener("click", copyCode);
-  document.getElementById("codebox").addEventListener("click", function(e){
-    if (e.target.id !== "copybtn") { this.classList.remove("show"); }
+  function openModal(){ document.getElementById("modal").classList.add("show"); }
+  function closeModal(){ document.getElementById("modal").classList.remove("show"); }
+
+  document.getElementById("copybtn").addEventListener("click", function(){
+    var t = document.createElement("textarea");
+    t.value = "849965"; document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(t);
+    this.textContent = "已复制 ✓";
+    var self = this;
+    setTimeout(function(){ self.textContent = "复制邀请码"; }, 1800);
   });
+  document.getElementById("closebtn").addEventListener("click", closeModal);
+  document.getElementById("modal").addEventListener("click", function(e){
+    if (e.target.id === "modal") closeModal();
+  });
+
+  document.getElementById("act-share").addEventListener("click", function(){ goWx("share"); });
+  document.getElementById("act-more").addEventListener("click", function(){ goWx("more"); });
+
+  render();
 </script>
 </body>
 </html>
