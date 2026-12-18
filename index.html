@@ -36,6 +36,8 @@
   .steps li:last-child { margin-bottom:0; }
   .num { width:21px; height:21px; background:#e02020; color:#fff; border-radius:50%; text-align:center; line-height:21px; font-size:12.5px; flex-shrink:0; }
   .foot { text-align:center; font-size:11px; color:#aaa; margin-top:22px; padding:0 20px; line-height:1.75; }
+  .foot .beian { color:#aaa; text-decoration:none; border-bottom:1px solid #ddd; }
+  .foot .beian:hover { color:#888; }
   .toast { position:fixed; left:50%; bottom:86px; transform:translateX(-50%); background:rgba(0,0,0,.82); color:#fff; padding:9px 18px; border-radius:20px; font-size:13.5px; display:none; z-index:99; }
   .fixed-cta { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:9px 14px; box-shadow:0 -2px 10px rgba(0,0,0,.08); display:flex; gap:9px; z-index:98; }
   .fixed-cta a { flex:1; text-align:center; padding:11px 0; border-radius:22px; font-size:14.5px; font-weight:bold; text-decoration:none; }
@@ -69,7 +71,8 @@
   <li><span class="num">4</span>关注公众号 → 以后每天推送新券，不用记网址</li>
 </ul>
 
-<p class="foot">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>大牌点餐为第三方代点餐服务 · 下单后到店自取 · 建议收藏本站天天来领</p>
+<p class="foot">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>大牌点餐为第三方代点餐服务 · 下单后到店自取 · 建议收藏本站天天来领<br>
+<a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">蜀ICP备12028237号</a></p>
 
 <div class="fixed-cta">
   <a class="btn-wx" id="wxbtn2" href="javascript:void(0)">关注公众号领券</a>
@@ -84,9 +87,9 @@
   var DPQ = "?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965";
 
   var items = [
-    {n:"美团美食红包", d:"外卖堂食通用 · 套餐折上折", ico:"🍔", bg:"#ffe8cc", url:"http://dpurl.cn/TQJJ9G7z", tag:"热领"},
+    {n:"美团美食红包", d:"外卖堂食通用 · 套餐折上折", ico:"🍔", bg:"#ffe8cc", url:"https://dpurl.cn/TQJJ9G7z", tag:"热领"},
     {n:"打车券包",     d:"花小猪/滴滴 最高领100元", ico:"🚗", bg:"#dcf5e8", url:"https://vv.didi.cn/Yp8QEMe?source_id=InHt7yYOUi&ref_from=dunion", tag:"必领"},
-    {n:"酒店民宿",     d:"全国爆款3折起 · 日领650元券", ico:"🏨", bg:"#e8e4ff", url:"http://dpurl.cn/5HFkwoVz", tag:"3折起"},
+    {n:"酒店民宿",     d:"全国爆款3折起 · 日领650元券", ico:"🏨", bg:"#e8e4ff", url:"https://dpurl.cn/5HFkwoVz", tag:"3折起"},
     {n:"美团买药",     d:"领20-5券 · 30分钟送上门", ico:"💊", bg:"#ffe0e0", url:"https://d.my22.art/GdcuZda", tag:"新客0.01元"}
   ];
 
