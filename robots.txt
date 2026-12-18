@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+User-agent: sogou
+Allow: /
+
+User-agent: baiduspider
+Allow: /
+
+User-agent: googlebot
+Allow: /
+
+User-agent: MicroMessenger
+Allow: /
