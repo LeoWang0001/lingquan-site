@@ -15,7 +15,14 @@
   .hero-tips { margin:14px auto 0; background:rgba(255,255,255,.16); border:1px dashed rgba(255,255,255,.7); border-radius:12px; padding:8px 14px; display:inline-block; font-size:13px; }
   .section-title { font-size:16px; font-weight:bold; margin:22px 16px 10px; display:flex; align-items:center; gap:6px; }
   .section-title::before { content:""; width:4px; height:16px; background:#e02020; border-radius:2px; }
+  .section-title .sub { font-size:11px; font-weight:normal; color:#999; margin-left:2px; }
   .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:0 14px; }
+  .grid3 { grid-template-columns:repeat(3,1fr); }
+  .grid3 .card { flex-direction:column; align-items:flex-start; gap:6px; padding:12px 10px; }
+  .grid3 .card .ico { width:38px; height:38px; border-radius:10px; font-size:20px; }
+  .grid3 .card .info h3 { font-size:14px; }
+  .grid3 .card .info p { font-size:11px; }
+  .grid3 .card .tag { top:8px; right:6px; font-size:9px; padding:1px 5px; }
   .card { background:#fff; border-radius:14px; padding:14px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 1px 4px rgba(0,0,0,.05); text-decoration:none; color:#222; position:relative; }
   .card:active { transform:scale(.97); }
   .ico { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
@@ -46,6 +53,9 @@
 <div class="grid" id="grid"></div>
 
 <a class="big-cta" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="copyCode()">🧧 淘宝 / 京东 / 拼多多券 → 下载领取（口令 849965）</a>
+
+<div class="section-title">大牌 5 折点餐<span class="sub">肯德基 · 麦当劳 · 星巴克 · 瑞幸 · 奈雪 · 喜茶</span></div>
+<div class="grid grid3" id="grid2"></div>
 
 <div class="section-title">三步开始省钱</div>
 <ul class="steps">
@@ -78,6 +88,27 @@
                 + '<div class="info"><h3>'+it.n+'</h3><p>'+it.d+'</p></div>'
                 + (it.tag ? '<span class="tag">'+it.tag+'</span>' : '');
     grid.appendChild(a);
+  });
+
+  // 大牌点餐（第三方代点餐服务，下单归因到本站推广位）
+  var DP = "https://h5.sichuanyunzhan.com/dpdc/pages/homeIndex/";
+  var DPQ = "?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965";
+  var brands = [
+    {n:"肯德基", d:"5折起", ico:"🍗", bg:"#ffe0e0", p:"kfc/kfcOrder", tag:"5折"},
+    {n:"麦当劳", d:"活动最低5折", ico:"🍔", bg:"#ffeccc", p:"mcdonalds/mcdonaldsOrder", tag:"5折"},
+    {n:"星巴克", d:"低至5折", ico:"☕", bg:"#e2f5e8", p:"starbucks/starbucksOrder", tag:"13%佣"},
+    {n:"瑞幸咖啡", d:"5.5折起", ico:"🦌", bg:"#e2eefc", p:"luckin/luckinOrder", tag:"8%佣"},
+    {n:"奈雪的茶", d:"8.8折起", ico:"🍵", bg:"#f0e8ff", p:"naixue/naixueOrder", tag:"8%佣"},
+    {n:"喜茶", d:"全场9折", ico:"🧋", bg:"#f5e6d8", p:"heytea/heyteaOrder", tag:"3%佣"}
+  ];
+  var grid2 = document.getElementById("grid2");
+  brands.forEach(function(b){
+    var a = document.createElement("a");
+    a.className = "card"; a.href = DP + b.p + DPQ; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<div class="ico" style="background:'+b.bg+'">'+b.ico+'</div>'
+                + '<div class="info"><h3>'+b.n+'</h3><p>'+b.d+'</p></div>'
+                + (b.tag ? '<span class="tag">'+b.tag+'</span>' : '');
+    grid2.appendChild(a);
   });
   function copyCode(){
     var done = function(){ var t=document.getElementById("toast"); t.style.display="block"; setTimeout(function(){t.style.display="none";},1800); };
