@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>省多多券站 · 每天可领的优惠券都在这里</title>
+<!--
+  ★ 使用说明（给 Leo）
+  1. 打开公众号后台 → 内容与互动 → 草稿箱 → 新建图文
+  2. 正文粘贴本文件 <body> 里的全部内容（不含 html/head/body 标签）
+  3. 标题填：每天可领的优惠券都在这里｜省多多券站
+  4. 封面用 assets/grid/hotel.png 或自选
+  5. 预览 → 群发
+
+  ★ 链接说明
+  下面所有券卡的链接都指向 https://dayag.cn/ ，H5 承接页里再跳官方小程序。
+  之所以不在文章里直接跳小程序：个人主体公众号无法「关联小程序」，
+  微信会拦截。所以走 H5 中转，归因参数一样带在你的推广位上。
+-->
+<style>
+  .wz{font-size:16px;line-height:1.75;color:#333;letter-spacing:.3px;word-break:break-word}
+  .wz *{box-sizing:border-box;max-width:100%}
+
+  /* ===== 顶部大横幅：蓝底 + 黑虚线框 + 黄字 ===== */
+  .wz .bd-banner{
+    border:2px dashed #333;background:#1a56c4;padding:14px 10px;text-align:center;
+    margin:0 0 18px;
+  }
+  .wz .bd-banner .l1{color:#ffe600;font-size:19px;font-weight:bold;line-height:1.6}
+  .wz .bd-banner .l2{color:#ffe600;font-size:16px;font-weight:bold;line-height:1.7}
+  .wz .bd-banner .l3{
+    display:inline-block;margin-top:6px;background:#ffe600;color:#c00;
+    font-size:15px;font-weight:bold;padding:3px 10px;
+  }
+
+  /* ===== 橙框提示语 ===== */
+  .wz .bd-tip{
+    border:3px solid #ff8c00;background:#fff8f0;padding:12px 8px;text-align:center;
+    margin:0 0 20px;
+  }
+  .wz .bd-tip .t1{color:#ff6a00;font-size:17px;font-weight:bold;line-height:1.6}
+  .wz .bd-tip .t2{color:#d4380d;font-size:16px;font-weight:bold;line-height:1.7}
+
+  /* ===== 分组标题：黄底红字 ===== */
+  .wz .bd-group{
+    background:#ffe600;color:#d4380d;font-size:19px;font-weight:bold;
+    text-align:center;padding:7px 6px;margin:22px 0 14px;
+  }
+  .wz .bd-group span{color:#1a56c4}
+
+  /* ===== 券卡组：橙色外框 + 白色毛玻璃卡 ===== */
+  .wz .bd-group-box{
+    border:3px solid #ff8c00;padding:12px 10px;margin:0 0 18px;
+    background:linear-gradient(180deg,#fff8f0,#fff);
+  }
+  .wz .bd-card{
+    background:rgba(255,255,255,.94);border-radius:12px;padding:11px 12px;
+    margin:0 0 10px;display:flex;align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.09);border:1px solid #f0f0f0;
+  }
+  .wz .bd-card:last-child{margin-bottom:0}
+  .wz .bd-ico{
+    width:46px;height:46px;border-radius:10px;flex-shrink:0;margin-right:11px;
+    background:#e9eef5;overflow:hidden;
+  }
+  .wz .bd-ico img{width:100%;height:100%;display:block;object-fit:cover}
+  .wz .bd-info{flex:1;min-width:0}
+  .wz .bd-name{font-size:15px;font-weight:bold;color:#222;line-height:1.4}
+  .wz .bd-desc{font-size:12.5px;color:#e02020;font-weight:bold;margin-top:2px;line-height:1.5}
+  .wz .bd-btn{
+    flex-shrink:0;margin-left:10px;background:#ffd9b3;color:#a0522d;
+    font-size:13px;font-weight:bold;padding:8px 13px;border-radius:16px;
+    text-decoration:none;display:inline-block;white-space:nowrap;
+  }
+
+  /* ===== 底部温馨提示 ===== */
+  .wz .bd-warn{
+    text-align:center;font-size:15px;font-weight:bold;margin:20px 0 6px;line-height:1.9;
+  }
+  .wz .bd-warn .k{color:#e02020}
+
+  /* ===== 关注引导 ===== */
+  .wz .bd-follow{
+    border:1px solid #e6e6e6;background:#fafafa;padding:12px;text-align:center;
+    font-size:14px;color:#666;margin:18px 0 8px;line-height:1.9;
+  }
+  .wz .bd-follow b{color:#1a56c4}
+</style>
+</head>
+<body>
+
+<div class="wz">
+
+  <!-- ===== 顶部横幅 ===== -->
+  <div class="bd-banner">
+    <div class="l1">用户说明：建议收藏本页！每天可以领券！</div>
+    <div class="l2">囊括：花小猪/滴滴/高德/T3/哈啰/同程</div>
+    <div class="l2">业务顺序：打车→顺风车→代驾→租车等</div>
+    <div class="l3">都是小程序，不用下载</div>
+  </div>
+
+  <!-- ===== 提示语 ===== -->
+  <div class="bd-tip">
+    <div class="t1">哪个便宜用哪个，没领过的最便宜！</div>
+    <div class="t2">每个地区政策不同，天天可领！越领越大</div>
+  </div>
+
+  <div style="text-align:center;font-size:16px;font-weight:bold;color:#1a56c4;margin:6px 0 14px">
+    👇都可以领！用最便宜的👇
+  </div>
+
+  <!-- ===== 打车券组 ===== -->
+  <div class="bd-group">🚕 以下是打车券，每天可领 <span>顺风车/代驾/租车在网页端下</span></div>
+  <div class="bd-group-box">
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/taxi.png" alt="滴滴"></div>
+      <div class="bd-info">
+        <div class="bd-name">滴滴打车5折券包</div>
+        <div class="bd-desc">每天可领100元红包</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/taxi.png" alt="花小猪"></div>
+      <div class="bd-info">
+        <div class="bd-name">推荐花小猪打车券</div>
+        <div class="bd-desc">每天可领168元红包</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/taxi.png" alt="高德"></div>
+      <div class="bd-info">
+        <div class="bd-name">高德打车红包</div>
+        <div class="bd-desc">可10元无门槛打车券</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+  </div>
+
+  <div class="bd-warn">☒ <span class="k">温馨提示：</span><br>↑全部领一遍 哪个大用哪个↑</div>
+
+  <!-- ===== 酒店券组 ===== -->
+  <div class="bd-group">🏨 以下是酒店券，每天可领 <span>先领券再订房更便宜</span></div>
+  <div class="bd-group-box">
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/hotel.png" alt="飞猪"></div>
+      <div class="bd-info">
+        <div class="bd-name">飞猪酒店大额券（必领）</div>
+        <div class="bd-desc">超值特惠/下单立减</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/hotel.png" alt="美团"></div>
+      <div class="bd-info">
+        <div class="bd-name">美团酒店大额券</div>
+        <div class="bd-desc">每天可领200元大额券</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/hotel.png" alt="同程"></div>
+      <div class="bd-info">
+        <div class="bd-name">同程酒店特惠5折起</div>
+        <div class="bd-desc">超低订房/下单立减</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/hotel.png" alt="滴滴"></div>
+      <div class="bd-info">
+        <div class="bd-name">滴滴酒店大额券</div>
+        <div class="bd-desc">爆款酒店折扣券</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+  </div>
+
+  <div class="bd-warn">☒ <span class="k">温馨提示：</span><br>↑全部领一遍 哪个大用哪个↑</div>
+
+  <!-- ===== 外卖券组 ===== -->
+  <div class="bd-group">🍱 以下是外卖券，每天可领 <span>美团/饿了么/京东</span></div>
+  <div class="bd-group-box">
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/waimai.png" alt="美团外卖"></div>
+      <div class="bd-info">
+        <div class="bd-name">美团外卖红包</div>
+        <div class="bd-desc">每天可领20+元外卖红包</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/waimai.png" alt="饿了么"></div>
+      <div class="bd-info">
+        <div class="bd-name">饿了么赏金</div>
+        <div class="bd-desc">天天领红包，下单直接抵扣</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/waimai.png" alt="京东外卖"></div>
+      <div class="bd-info">
+        <div class="bd-name">京东外卖红包</div>
+        <div class="bd-desc">新客首单立减</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+  </div>
+
+  <!-- ===== 火车票组 ===== -->
+  <div class="bd-group">🚄 以下是火车票券，每天可领 <span>12306优惠</span></div>
+  <div class="bd-group-box">
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/train.png" alt="火车票"></div>
+      <div class="bd-info">
+        <div class="bd-name">火车动车高铁券</div>
+        <div class="bd-desc">起订6折，出行省更多</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+  </div>
+
+  <!-- ===== 飞机票组 ===== -->
+  <div class="bd-group">✈️ 以下是飞机票券 <span>全网低价，出行前先领</span></div>
+  <div class="bd-group-box">
+
+    <a class="bd-card" href="https://dayag.cn/" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/flight.png" alt="飞机票"></div>
+      <div class="bd-info">
+        <div class="bd-name">飞机票优惠券</div>
+        <div class="bd-desc">全网低价5折起超值特惠</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+  </div>
+
+  <!-- ===== 大牌点餐组 ===== -->
+  <div class="bd-group">🍔 以下是大牌点餐券 <span>官方点餐页，下单到店自取</span></div>
+  <div class="bd-group-box">
+
+    <a class="bd-card" href="https://h5.sichuanyunzhan.com/dpdc/pages/homeIndex/kfc/kfcOrder?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/kfc.png" alt="肯德基"></div>
+      <div class="bd-info">
+        <div class="bd-name">肯德基 · 麦当劳 · 汉堡王</div>
+        <div class="bd-desc">5折点餐，下单到店自取</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+    <a class="bd-card" href="https://h5.sichuanyunzhan.com/dpdc/pages/homeIndex/luckin/luckinOrder?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965" style="text-decoration:none">
+      <div class="bd-ico"><img src="https://dayag.cn/assets/grid/allcoupon.png" alt="瑞幸"></div>
+      <div class="bd-info">
+        <div class="bd-name">瑞幸 · 星巴克 · 奈雪</div>
+        <div class="bd-desc">5折点餐，下单到店自取</div>
+      </div>
+      <span class="bd-btn">点击领取</span>
+    </a>
+
+  </div>
+
+  <div class="bd-warn">☒ <span class="k">温馨提示：</span><br>↑全部领一遍 哪个大用哪个↑</div>
+
+  <!-- ===== 关注引导 ===== -->
+  <div class="bd-follow">
+    👆 关注 <b>省多多券站</b>，每天都有新券<br>
+    发送 <b>美团</b>／<b>飞猪</b>／<b>同程</b>／<b>滴滴</b>／<b>酒店</b>／<b>返利</b> 领对应券<br>
+    👉 <a href="https://dayag.cn/" style="color:#1a56c4">全部优惠券合集</a>
+  </div>
+
+</div>
+
+</body>
+</html>
