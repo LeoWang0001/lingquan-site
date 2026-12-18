@@ -2,196 +2,161 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>蓝调领券中心 - 酒店 · 打车 · 机票 · 火车票 · 外卖 · 大牌5折点餐</title>
-<meta name="description" content="每天可领，长期可用。酒店民宿、打车、机票火车票、外卖、电影票、大牌点餐优惠券统一点击领取。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>省多多领券中心</title>
+<meta name="description" content="每天可领，都可以用。酒店民宿、外卖、打车、火车票、电影票、购物券、大牌点餐，12大板块优惠券一站领全。">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#eef7f4; padding-bottom:76px; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  background:#f4f7f9;color:#111;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:18px 0 30px}
 
-  .top { background:#eef7f4; padding:14px 12px 4px; }
-  .tip { display:block; margin:0 auto; max-width:300px; text-align:center; border:1.5px solid #ff6b6b; color:#ff6b6b; border-radius:999px; padding:11px 20px; font-size:15px; font-weight:bold; letter-spacing:.5px; }
+/* ===== 顶部标题 ===== */
+.title{text-align:center;font-size:30px;font-weight:900;color:#111;letter-spacing:2px;line-height:1.25}
+.sub{text-align:center;font-size:16px;font-weight:700;color:#555;margin-top:4px;letter-spacing:1px}
 
-  .wrap { max-width:520px; margin:0 auto; padding:14px 12px 0; background:#fff; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 10px; }
+/* ===== 胶囊提示标签 ===== */
+.tag{
+  display:block;margin:16px auto 22px;width:fit-content;
+  padding:7px 20px;border:1.5px solid #f0a0a0;border-radius:22px;
+  background:#fff;color:#e0483c;font-size:16px;font-weight:700;letter-spacing:.5px;
+}
 
-  .cell { border:2px solid #ff5252; border-radius:4px; overflow:hidden; background:#fff; display:flex; flex-direction:column; text-decoration:none; color:#111; }
-  .cell:active { transform:scale(.97); }
-  .cell .pic { width:100%; aspect-ratio:133/74; background-color:#eaf6ff; background-position:center; background-repeat:no-repeat; background-size:contain; display:block; }
-  .cell .body { padding:8px 6px 9px; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center; }
-  .cell h3 { font-size:15px; font-weight:bold; line-height:1.25; color:#111; }
-  .cell h3.long { font-size:12.5px; line-height:1.3; }
-  .cell .sub { font-size:11px; color:#ff5252; line-height:1.35; margin-top:3px; }
-  .cell .sub b { font-weight:bold; }
-  .cell .go { display:inline-block; margin:7px auto 0; background:#ff5252; color:#fff; font-size:12px; font-weight:bold; border-radius:999px; padding:3px 12px; }
-  .cell .go.alt { background:#ffd100; color:#333; }
+/* ===== 3列宫格 ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 11px}
+.cell{
+  background:#fff;border:2px solid #e94b4b;border-radius:6px;overflow:hidden;
+  text-decoration:none;display:flex;flex-direction:column;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.cell:active{transform:scale(.97)}
+.cell .pic{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eef2f5}
+.cell .cap{
+  flex:1;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:6px 4px 4px;background:#fff;min-height:56px;
+}
+.cell .name{font-size:13.5px;font-weight:900;color:#111;line-height:1.3;letter-spacing:-.2px}
+.cell .name em{font-style:normal;font-size:10.5px;font-weight:700;color:#e0483c;display:block;margin-top:1px}
+.cell .cta{
+  margin:4px 8px 8px;padding:5px 0;text-align:center;
+  background:#e94b4b;color:#fff;font-size:13px;font-weight:800;border-radius:4px;
+  letter-spacing:1px;
+}
 
-  .dining h3 { color:#e02020; }
-  .dining .go { background:#ffd100; color:#333; }
-  .pic-text { display:flex; align-items:center; justify-content:center; padding:6px 4px; background:#fff; }
-  .brandlist { font-size:15px; font-weight:bold; line-height:1.55; color:#e02020; }
-  .brandlist span { color:#1a5fd0; }
-  .dining-body { padding-top:2px; padding-bottom:6px; }
-
-  .vip .pic { background:#fffbe6 center/cover no-repeat; }
-  .vip h3 { font-size:16px; }
-
-  .bottom-tip { text-align:center; margin:20px 0 0; color:#ff6b6b; border:1.5px solid #ff6b6b; border-radius:999px; padding:11px 20px; display:inline-block; font-size:15px; font-weight:bold; }
-  .bottom-wrap { max-width:520px; margin:0 auto; padding:0 12px; text-align:center; }
-
-  .foot { max-width:520px; margin:0 auto; padding:26px 16px 20px; text-align:center; }
-  .foot .acts { display:flex; justify-content:center; gap:36px; color:#888; font-size:13px; margin-bottom:16px; }
-  .foot .acts a { color:#888; text-decoration:none; }
-  .foot .line { font-size:11px; color:#bbb; line-height:1.8; }
-  .foot a.beian { color:#bbb; text-decoration:none; }
-
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
-  .modal.show { display:flex; }
-  .mcard { background:#fff; border-radius:16px; padding:22px 20px 18px; text-align:center; width:100%; max-width:320px; }
-  .mcard .mt { font-size:14px; color:#888; margin-bottom:8px; }
-  .mcard .mn { font-size:30px; font-weight:bold; letter-spacing:2px; color:#e02020; margin-bottom:6px; }
-  .mcard .md { font-size:12px; color:#999; line-height:1.6; margin-bottom:14px; }
-  .mcard button { display:block; width:100%; background:#e02020; color:#fff; border:0; border-radius:22px; padding:12px 0; font-size:15px; font-weight:bold; cursor:pointer; }
-  .mcard .close { margin-top:10px; font-size:12.5px; color:#999; background:none; border:0; width:100%; padding:8px 0; }
+/* ===== 底部 ===== */
+.foot{text-align:center;font-size:11px;color:#9aa0a6;padding:26px 16px 10px;line-height:2}
+.foot a{color:#7fb3e8;text-decoration:none}
+.warn{
+  margin:18px 14px 0;padding:11px 12px;border-radius:8px;background:#fff7e6;
+  border:1px solid #ffe0a3;color:#a05a00;font-size:12.5px;line-height:1.7;text-align:center;
+}
 </style>
 </head>
 <body>
-
-<div class="top">
-  <span class="tip">↓↓每天可领，都可以用↓↓</span>
-</div>
-
 <div class="wrap">
-  <div class="grid" id="grid"></div>
-</div>
 
-<div class="bottom-wrap">
-  <span class="bottom-tip">每天可领，长期可用，建议收藏</span>
-</div>
+  <div class="title">省多多领券中心</div>
+  <div class="sub">省多多券站</div>
+  <div class="tag">↓每天可领，都可以用↓</div>
 
-<div class="foot">
-  <div class="acts">
-    <a href="javascript:void(0)" id="act-share">⤴ 分享</a>
-    <a href="javascript:void(0)" id="act-more">☰ 更多</a>
+  <div class="grid">
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/hotel.png" alt="酒店民宿券">
+      <div class="cap"><div class="name">酒店&民宿券<em>飞猪/美团/同程/滴滴</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/taxi.png" alt="打车券">
+      <div class="cap"><div class="name">打车·顺风车·代驾·租车<em>滴滴/高德/花小猪</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/waimai.png" alt="外卖券">
+      <div class="cap"><div class="name">外卖券<em>美团/饿了么/京东</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/flight.png" alt="飞机票优惠券">
+      <div class="cap"><div class="name">飞机票优惠券<em>全网低价</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/train.png" alt="火车票优惠券">
+      <div class="cap"><div class="name">火车动车高铁券<em>12306 优惠</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/moving.png" alt="搬家拉货券">
+      <div class="cap"><div class="name">搬家&拉货券<em>货拉拉/搬家</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/movie.png" alt="电影票快递券">
+      <div class="cap"><div class="name">电影票&快递券<em>低价电影/寄件</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/shop.png" alt="购物券">
+      <div class="cap"><div class="name">淘宝京东购物券<em>超值好货</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/meituan.png" alt="美团全业务券">
+      <div class="cap"><div class="name">美团全业务券<em>吃喝玩乐全都有</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://h5.sichuanyunzhan.com/dpdc/pages/homeIndex/kfc/kfcOrder?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/kfc.png" alt="大牌点餐券">
+      <div class="cap"><div class="name">肯德基 麦当劳<em>汉堡王 华莱士</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/ticket.png" alt="门票券">
+      <div class="cap"><div class="name">门票<em>景点/演出</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
+    <a class="cell" href="https://kurl05.cn/thtwTk" target="_blank" rel="noopener">
+      <img class="pic" src="assets/grid/allcoupon.png" alt="优惠券合集">
+      <div class="cap"><div class="name">优惠券合集<em>一站全领</em></div></div>
+      <div class="cta">点击领取</div>
+    </a>
+
   </div>
-  <p class="line">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>大牌点餐为第三方代点餐服务 · 下单后到店自取<br>
-  <a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">蜀ICP备12028237号</a></p>
-</div>
 
-<div class="modal" id="modal">
-  <div class="mcard">
-    <p class="mt">淘金探 APP 邀请码</p>
-    <p class="mn">849965</p>
-    <p class="md">复制后在微信或淘宝中搜索，即可绑定你的邀请关系</p>
-    <button id="copybtn">复制邀请码</button>
-    <button class="close" id="closebtn">关闭</button>
+  <div class="warn">
+    领了券请<b>半小时内完成预订</b>，以防恢复原价；<br>
+    优惠券以各平台实际展示为准，先领券再下单更便宜。
   </div>
+
+  <div class="foot">
+    省多多券站 · 每天可领的优惠券都在这里<br>
+    建议收藏本页，天天来领<br>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">蜀ICP备12028237号</a>
+  </div>
+
 </div>
 
-<script>
-  // ===================== 可配置区（改这里就行）=====================
-  // 公众号归因配置
-  var WX_ID  = "";   // 公众号微信号，如 gh_xxxxxxxx
-  var WX_URL = "";   // 公众号主页/推文/二维码链接（推荐填这个，可带自己的推广位参数）
-  var WX_SRC = "";   // 附加在公众号链接上的推广位参数名，云瞻/淘客一般叫 pid / channel / src
-  var WX_VAL = "";   // 该参数的值（你自己的推广位编号）
-
-  // 各板块在公众号内对应的路径 key —— 公众号侧按这个分发到对应锁佣链接
-  // 例：wx:"hotel" → 公众号回复里带 src=hotel 的链接 → 你在公众号后台配 hotel→酒店券链接
-  var cells = [
-    { n:"酒店&民宿券", pic:"assets/hotel.png",   wx:"hotel",  tag:"点击领取" },
-    { n:"打车/顺风车/代驾/租车", pic:"assets/taxi.png",   wx:"taxi",   tag:"点击领取", sub:"花小猪·滴滴·T3" },
-    { n:"外卖券",     pic:"assets/waimai.png",  wx:"waimai", tag:"点击领取", sub:"美团/淘宝闪购/京东" },
-
-    { n:"飞机票优惠券", pic:"assets/flight.png", wx:"flight", tag:"点击领取" },
-    { n:"火车动车高铁券", pic:"assets/train.png",  wx:"train",  tag:"点击领取" },
-    { n:"搬家&拉货券",  pic:"assets/moving.png", wx:"moving", tag:"点击领取" },
-
-    { n:"电影票&快递券", pic:"assets/movie.png", wx:"movie", tag:"点击领取" },
-    { n:"淘宝京东购物节", pic:"assets/shopping.png", wx:"shopping", tag:"点击领取", sub:"超级红包&国补券" },
-    { n:"美团全业务券",  pic:"assets/meituan.png", wx:"meituan", tag:"点击领取" },
-
-    { n:"dining", pic:"", wx:"dining", tag:"5折点餐" },
-    { n:"门票优惠券",   pic:"assets/ticket.png",  wx:"ticket",  tag:"点击领取" },
-    { n:"长期更新",     pic:"assets/vip.png",     wx:"vip",     tag:"谢谢使用", alt:true }
-  ];
-
-  // 大牌5折点餐：品牌文字排版（红蓝双色）
-  var diningBrands = "肯德基 麦当劳<br>必胜客 星巴克<br>汉堡王 华莱士<br>奈雪的茶 瑞幸";
-
-  function render(){
-    var g = document.getElementById("grid");
-    cells.forEach(function(c){
-      var a = document.createElement("a");
-      a.className = "cell" + (c.n === "dining" ? " dining" : "") + (c.alt ? " vip" : "");
-      a.href = "javascript:void(0)";
-      a.setAttribute("data-kind", c.kind);
-
-      var pic = document.createElement("div");
-      pic.className = "pic";
-      if (c.pic) { pic.style.backgroundImage = "url(" + c.pic + ")"; }
-      else { pic.classList.add("pic-text"); pic.innerHTML = '<div class="brandlist">' + diningBrands + '</div>'; pic.style.aspectRatio = "auto"; pic.style.height = "96px"; }
-
-      var body = document.createElement("div");
-      body.className = "body";
-      if (c.n === "dining") {
-        body.classList.add("dining-body");
-      } else {
-        body.innerHTML = '<h3 class="' + (c.n.length > 8 ? "long" : "") + '">' + c.n + '</h3>' + (c.sub ? '<div class="sub">' + c.sub + '</div>' : '');
-      }
-      var go = document.createElement("span");
-      go.className = "go" + (c.alt || c.n === "dining" ? " alt" : "");
-      go.textContent = c.tag;
-      body.appendChild(go);
-
-      a.appendChild(pic);
-      a.appendChild(body);
-      a.addEventListener("click", function(){ goWx(c.wx); });
-      g.appendChild(a);
-    });
-  }
-
-  // ===== 点击行为：12 个板块全部先引向公众号 =====
-  // 归因参数：
-  //   src   = 板块来源标记（hotel/taxi/waimai/...），用于公众号内分流 + 统计各板块点击
-  //   WX_SRC/WX_VAL = 你自己的推广位编号，用于 CPS 归因结算
-  function goWx(src){
-    var q = [];
-    if (src) q.push("src=" + encodeURIComponent(src));
-    if (WX_SRC && WX_VAL) q.push(WX_SRC + "=" + encodeURIComponent(WX_VAL));
-    var qs = q.length ? ("?" + q.join("&")) : "";
-
-    if (WX_URL) {
-      // 公众号链接后面已有参数时用 & 拼接
-      var sep = WX_URL.indexOf("?") >= 0 ? "&" : "?";
-      window.open(WX_URL + (qs ? sep + qs.slice(1) : ""), "_blank");
-      return;
-    }
-    if (WX_ID) { window.open("https://weixin.qq.com/r/" + WX_ID + qs, "_blank"); return; }
-    openModal();
-  }
-
-  function openModal(){ document.getElementById("modal").classList.add("show"); }
-  function closeModal(){ document.getElementById("modal").classList.remove("show"); }
-
-  document.getElementById("copybtn").addEventListener("click", function(){
-    var t = document.createElement("textarea");
-    t.value = "849965"; document.body.appendChild(t); t.select();
-    try{ document.execCommand("copy"); }catch(e){}
-    document.body.removeChild(t);
-    this.textContent = "已复制 ✓";
-    var self = this;
-    setTimeout(function(){ self.textContent = "复制邀请码"; }, 1800);
-  });
-  document.getElementById("closebtn").addEventListener("click", closeModal);
-  document.getElementById("modal").addEventListener("click", function(e){
-    if (e.target.id === "modal") closeModal();
-  });
-
-  document.getElementById("act-share").addEventListener("click", function(){ goWx("share"); });
-  document.getElementById("act-more").addEventListener("click", function(){ goWx("more"); });
-
-  render();
-</script>
+<!--
+  微信开放标签说明（下一步接入）：
+  需要在公众号后台配置「JS接口安全域名」= dayag.cn，
+  然后把 <a class="cell"> 换成 <wx-open-launch> 结构，
+  即可复现对标号「即将前往微信打开此内容」的原生弹窗，
+  直接跳到品牌官方小程序（APPID + path 已从云瞻取到）。
+  参考实现：草料前端 h5.clewm.net/assets/miniProgram-jb9d-JzE.js
+-->
 </body>
 </html>
