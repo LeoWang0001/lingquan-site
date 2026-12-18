@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>蓝调领券中心 - 外卖红包 · 打车券 · 酒店优惠</title>
+<title>蓝调领券中心 - 外卖红包 · 打车券 · 酒店优惠 · 大牌5折点餐</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <meta name="description" content="每天领外卖红包、打车券、酒店优惠券，先领券再下单，省钱又划算">
 <style>
@@ -20,6 +20,7 @@
   .grid3 { grid-template-columns:repeat(3,1fr); }
   .grid3 .card { flex-direction:column; align-items:flex-start; gap:6px; padding:12px 10px; }
   .grid3 .card .ico { width:38px; height:38px; border-radius:10px; font-size:20px; }
+  .grid3 .card .ico.letter { color:#fff; font-weight:bold; font-size:19px; font-family:Georgia,"Times New Roman",serif; letter-spacing:.5px; }
   .grid3 .card .info h3 { font-size:14px; }
   .grid3 .card .info p { font-size:11px; }
   .grid3 .card .tag { top:8px; right:6px; font-size:9px; padding:1px 5px; }
@@ -45,7 +46,7 @@
 
 <div class="banner">
   <h1>蓝调领券中心</h1>
-  <p>外卖 · 打车 · 酒店 · 买药 —— 先领券，再下单，直接省</p>
+  <p>外卖 · 打车 · 酒店 · 买药 · 大牌5折点餐 —— 先领券，再下单，直接省</p>
   <div class="hero-tips">✅ 无需下载 APP · 点开即领 · 付款自动立减</div>
 </div>
 
@@ -61,10 +62,11 @@
 <ul class="steps">
   <li><span class="num">1</span>点上面的入口 → 直接跳到领券页（不用下载）</li>
   <li><span class="num">2</span>领券后去下单，付款时红包自动抵扣</li>
-  <li><span class="num">3</span>想领淘宝/京东/拼多多券的，点橙色按钮下载领更多</li>
+  <li><span class="num">3</span>大牌 5 折点餐：选品牌 → 选门店 → 自助下单，到店出示取餐码</li>
+  <li><span class="num">4</span>想领淘宝/京东/拼多多券的，点橙色按钮下载领更多</li>
 </ul>
 
-<p class="foot">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>更多隐藏券每日更新 · 收藏本站天天来领</p>
+<p class="foot">本站为优惠券聚合导航 · 优惠信息以各平台实际展示为准<br>大牌点餐为第三方代点餐服务 · 下单后到店自取 · 收藏本站天天来领</p>
 
 <div class="fixed-cta">
   <a class="btn-red" href="https://a.app.qq.com/o/simple.jsp?pkgname=com.taojintanapp.www&rand=849965" onclick="copyCode()">下载 APP 领更多券</a>
@@ -94,18 +96,18 @@
   var DP = "https://h5.sichuanyunzhan.com/dpdc/pages/homeIndex/";
   var DPQ = "?accountsId=4ydXa2AJ7aKZ&platform=topdining&pid=849965";
   var brands = [
-    {n:"肯德基", d:"5折起", ico:"🍗", bg:"#ffe0e0", p:"kfc/kfcOrder", tag:"5折"},
-    {n:"麦当劳", d:"活动最低5折", ico:"🍔", bg:"#ffeccc", p:"mcdonalds/mcdonaldsOrder", tag:"5折"},
-    {n:"星巴克", d:"低至5折", ico:"☕", bg:"#e2f5e8", p:"starbucks/starbucksOrder", tag:"13%佣"},
-    {n:"瑞幸咖啡", d:"5.5折起", ico:"🦌", bg:"#e2eefc", p:"luckin/luckinOrder", tag:"8%佣"},
-    {n:"奈雪的茶", d:"8.8折起", ico:"🍵", bg:"#f0e8ff", p:"naixue/naixueOrder", tag:"8%佣"},
-    {n:"喜茶", d:"全场9折", ico:"🧋", bg:"#f5e6d8", p:"heytea/heyteaOrder", tag:"3%佣"}
+    {n:"肯德基",   d:"5折起",     ico:"K", bg:"#e02020", p:"kfc/kfcOrder", tag:"5折"},
+    {n:"麦当劳",   d:"活动最低5折", ico:"M", bg:"#f0a020", p:"mcdonalds/mcdonaldsOrder", tag:"5折"},
+    {n:"星巴克",   d:"低至5折",   ico:"S", bg:"#0a7a4a", p:"starbucks/starbucksOrder", tag:"13%佣"},
+    {n:"瑞幸咖啡", d:"5.5折起",   ico:"L", bg:"#1a3c8f", p:"luckin/luckinOrder", tag:"8%佣"},
+    {n:"奈雪的茶", d:"8.8折起",   ico:"N", bg:"#7b4bb7", p:"naixue/naixueOrder", tag:"8%佣"},
+    {n:"喜茶",     d:"全场9折",   ico:"H", bg:"#b06a3c", p:"heytea/heyteaOrder", tag:"3%佣"}
   ];
   var grid2 = document.getElementById("grid2");
   brands.forEach(function(b){
     var a = document.createElement("a");
     a.className = "card"; a.href = DP + b.p + DPQ; a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = '<div class="ico" style="background:'+b.bg+'">'+b.ico+'</div>'
+    a.innerHTML = '<div class="ico letter" style="background:'+b.bg+'">'+b.ico+'</div>'
                 + '<div class="info"><h3>'+b.n+'</h3><p>'+b.d+'</p></div>'
                 + (b.tag ? '<span class="tag">'+b.tag+'</span>' : '');
     grid2.appendChild(a);
