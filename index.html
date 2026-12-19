@@ -45,6 +45,18 @@ body{
   letter-spacing:1px;
 }
 
+
+/* ===== 扫码领券 ===== */
+.qr-title{text-align:center;font-size:15px;font-weight:800;color:#1a1d21;margin:20px 0 12px;letter-spacing:.5px}
+.qr-row{display:flex;justify-content:center;gap:14px;padding:0 11px}
+.qr-item{
+  flex:0 0 30%;max-width:118px;background:#fff;border:2px solid #e94b4b;border-radius:10px;
+  padding:8px 8px 6px;text-align:center;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.qr-item:active{transform:scale(.97)}
+.qr-item img{width:100%;aspect-ratio:1/1;display:block;border-radius:6px;background:#fafafa}
+.qr-name{display:block;font-size:12.5px;font-weight:800;color:#111;margin-top:6px;line-height:1.2}
+
 /* ===== 底部 ===== */
 .foot{text-align:center;font-size:11px;color:#9aa0a6;padding:26px 16px 10px;line-height:2}
 .foot a{color:#7fb3e8;text-decoration:none}
@@ -135,6 +147,23 @@ body{
       <div class="cta">点击领取</div>
     </a>
 
+  </div>
+
+  <!-- ===== 扫码领券（官方小程序码，闲鱼配图同款）===== -->
+  <div class="qr-title">📱 扫码直接进小程序领券</div>
+  <div class="qr-row">
+    <a class="qr-item" href="https://a.feizhu.com/3KkXnx" target="_blank" rel="noopener">
+      <img src="assets/qrcode/feizhu_mini.png" alt="飞猪小程序码">
+      <span class="qr-name">飞猪酒店</span>
+    </a>
+    <a class="qr-item" href="https://open-v1.cdyunzhanxinxi.com/xZM6iK" target="_blank" rel="noopener">
+      <img src="assets/qrcode/meituan_mini.png" alt="美团小程序码">
+      <span class="qr-name">美团神券</span>
+    </a>
+    <a class="qr-item" href="https://vv.didi.cn/ykBRR8GR4?source_id=b19b62e36b3deba9b1fd3def" target="_blank" rel="noopener">
+      <img src="assets/qrcode/didi_mini.png" alt="滴滴小程序码">
+      <span class="qr-name">滴滴打车</span>
+    </a>
   </div>
 
   <div class="warn">
